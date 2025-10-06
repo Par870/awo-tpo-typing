@@ -23,6 +23,29 @@
     min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:28px;
   }
 
+  /* News / Ticker line (just below title) */
+  .news-bar {
+    width: 100%;
+    max-width: 1220px;
+    margin: 6px auto 0 auto;
+    padding: 8px 14px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,255,255,0.04);
+    background: linear-gradient(90deg, rgba(30,144,255,0.18), rgba(246,183,60,0.08), rgba(220,38,38,0.06));
+    color: #fff;
+    font-weight:700;
+    z-index: 50;
+    overflow: hidden;
+  }
+  .news-bar marquee {
+    display: block;
+    font-size: 15px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .news-bar b { color: var(--gold); }
+
   /* Card */
   .wrap{width:1220px; max-width:98%; display:grid; gap:18px}
   .header{
@@ -80,7 +103,7 @@
   .typingBox{margin-top:10px; display:flex; flex-direction:column; gap:8px}
   textarea#inputArea{width:100%; min-height:140px; resize:none; padding:12px; border-radius:10px; background:rgba(0,0,0,0.12); border:1px solid rgba(255,255,255,0.03); outline:none; color:inherit; font-size:18px}
   .controls{display:flex; gap:8px; align-items:center; margin-top:6px}
-  .toggleBtn{padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:var(--muted); cursor:pointer}
+  .toggleBtn{Padding:8px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:var(--muted); cursor:pointer}
   .toggleBtn.active{border-color:rgba(255,255,255,0.06); color:var(--accent)}
   .notice{font-size:13px; color:var(--muted); margin-top:6px}
 
@@ -94,6 +117,7 @@
     .passage .word{font-size:16px}
     textarea#inputArea{font-size:16px}
     .wrap{padding:8px}
+    .news-bar { max-width: 98%; margin: 6px auto; font-size: 14px; }
   }
 </style>
 </head>
@@ -147,6 +171,13 @@
             <div class="stat"><div class="label">Mistakes</div><div class="val" id="mistakes">0</div></div>
           </div>
         </div>
+      </div>
+
+      <!-- 🔔 Scrolling official notice (just below title) -->
+      <div class="news-bar" aria-live="polite">
+        <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
+          <strong>Official Notice:</strong> If you want to create a professional website like this or a custom website for your business, please send us an email at our official mail ID below. Our team will contact you within 24 hours. Email: <b>nationalgk9@gmail.com</b>. Kindly include your website topic and contact details in the mail.
+        </marquee>
       </div>
 
       <!-- Main card -->
